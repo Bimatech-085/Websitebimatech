@@ -1,0 +1,146 @@
+/*
+  Source CSS for Bimatech (developer-friendly)
+  - Use Tailwind directives below
+  - Add only small custom CSS here (variables, small helpers)
+  - Run `npm run build:css` to generate `style.css` (readable build)
+  - Run `npm run build:css:prod` for minified production build
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom variables and small utility classes */
+:root {
+   --bimatech-blue: #0369a1;
+   /* fallback */
+}
+
+/* Apply Poppins font */
+body {
+   font-family: 'Poppins', sans-serif;
+}
+
+/* Example small custom component */
+.btn-primary {
+   @apply inline-block px-6 py-3 rounded-full font-semibold text-white bg-gradient-to-r from-blue-700 to-cyan-500 shadow-lg hover:scale-105 transition-transform;
+}
+
+/* Keep custom rules small — prefer Tailwind utilities */
+
+/* Secondary button (light background) */
+.btn-secondary {
+   @apply inline-block px-6 py-3 rounded-full font-semibold text-blue-700 bg-white shadow-sm hover:bg-blue-50 transition;
+}
+
+/* Smooth scroll for anchor links */
+html {
+   scroll-behavior: smooth;
+}
+
+/* Nav wrapper: colored initially, transparent when scrolled */
+#nav-wrap {
+   @apply rounded-full px-4 py-2 bg-blue-50 backdrop-blur-md transition-all duration-300;
+}
+
+#nav-wrap.scrolled {
+   @apply bg-white/10;
+   box-shadow: none;
+   backdrop-filter: blur(8px);
+}
+
+/* Header: white initially, transparent when scrolled */
+header {
+   @apply bg-white transition-all duration-300;
+}
+
+header.scrolled {
+   @apply bg-white/10;
+}
+
+/* Link colors when nav is not scrolled */
+#nav-wrap .nav-link {
+   @apply text-blue-700;
+}
+
+/* Link colors when nav is scrolled (over gradient) */
+#nav-wrap.scrolled .nav-link {
+   @apply text-blue-100;
+}
+
+/* Link colors when nav is scrolled (over light content) */
+#nav-wrap.scrolled .nav-link {
+   @apply text-blue-700;
+}
+
+/* Compact nav wrapper when scrolled */
+.nav-compact {
+   @apply px-3 py-1;
+}
+
+/* Header shrink state (kept for reference but not applied) */
+.header-shrink {
+   @apply py-2 md:py-4 shadow-md;
+}
+
+/* Navigation link styles */
+.nav-link {
+   @apply text-blue-100 hover:text-white transition-colors relative px-2 py-1;
+}
+
+.nav-link.active {
+   @apply text-white font-bold;
+}
+
+/* Remove per-link underline; we use a moving underline instead */
+.nav-link::after {
+   display: none;
+}
+
+/* Custom nav components (migrated from src/mobile-fixes.css) */
+@layer components {
+   .nav-link {
+      @apply transition-colors transition-transform duration-150 rounded-md px-2 py-1;
+   }
+
+   /* Mobile-specific adjustments */
+   @media (max-width: 767px) {
+      #mobile-menu .nav-link {
+         @apply text-gray-900 font-semibold inline-block;
+         /* prevents full-width */
+         padding: .18rem .6rem;
+         /* slight custom padding */
+         border-radius: .5rem;
+      }
+
+      #mobile-menu .nav-link:hover,
+      #mobile-menu .nav-link.active {
+         color: #ffffff;
+         background: linear-gradient(90deg, #06b6d4 0%, #1d4ed8 100%);
+         transform: translateY(-1px);
+         box-shadow: 0 6px 12px rgba(13, 71, 161, 0.10);
+      }
+   }
+
+   /* Hover/active styling shared across viewports */
+   #nav-wrap .nav-link:hover,
+   #mobile-menu .nav-link:hover {
+      color: #ffffff;
+      background: linear-gradient(90deg, #06b6d4 0%, #1d4ed8 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 12px rgba(13, 71, 161, 0.10);
+   }
+
+   /* Remove decorative underline element if present */
+   #nav-underline,
+   .nav-underline {
+      display: none !important;
+   }
+
+   /* Ensure nav links have no text-decoration */
+   nav a,
+   nav a.nav-link {
+      text-decoration: none !important;
+      -webkit-text-decoration: none !important;
+   }
+}

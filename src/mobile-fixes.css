@@ -1,0 +1,109 @@
+/* Mobile-specific: make mobile menu link text more legible */
+@media (max-width: 767px) {
+   #mobile-menu .nav-link {
+      color: #0f172a;
+      font-weight: 600;
+      display: inline-block;
+      /* don't stretch to full width */
+      align-self: flex-start;
+      /* ensure flex item doesn't stretch */
+      padding: .18rem .6rem;
+      /* shorter vertical padding */
+      border-radius: .5rem;
+   }
+
+   #mobile-menu .nav-link:hover,
+   #mobile-menu .nav-link.active {
+      color: #ffffff;
+      background: linear-gradient(90deg, #06b6d4 0%, #1d4ed8 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 12px rgba(13, 71, 161, 0.10);
+   }
+}
+
+/* Hover/transition improvements for both desktop and mobile nav links */
+.nav-link {
+   transition: color .15s ease, background .18s ease, transform .12s ease, box-shadow .18s ease;
+   padding: .25rem .5rem;
+   border-radius: .375rem;
+}
+
+#nav-wrap .nav-link:hover,
+#mobile-menu .nav-link:hover {
+   color: #ffffff;
+   background: linear-gradient(90deg, #06b6d4 0%, #1d4ed8 100%);
+   transform: translateY(-1px);
+   box-shadow: 0 6px 12px rgba(13, 71, 161, 0.10);
+}
+
+#mobile-menu .nav-link.active {
+   color: #ffffff;
+   background: linear-gradient(90deg, #06b6d4 0%, #1d4ed8 100%);
+}
+
+/* Remove underline for nav links */
+.nav-link,
+#mobile-menu .nav-link,
+#nav-wrap .nav-link {
+   text-decoration: none;
+   text-decoration-skip-ink: none;
+}
+
+/* Ensure underline is removed on all viewports (tablet & desktop) */
+a.nav-link,
+#nav-wrap a.nav-link,
+#mobile-menu a.nav-link {
+   text-decoration: none !important;
+   -webkit-text-decoration: none !important;
+}
+
+/* Hide the decorative underline bar and remove any underline on nav links globally */
+#nav-underline,
+.nav-underline {
+   display: none !important;
+}
+
+/* Ensure no underline anywhere in navigation across viewports */
+nav a,
+nav a.nav-link,
+nav #nav-wrap a,
+nav #mobile-menu a {
+   text-decoration: none !important;
+   -webkit-text-decoration: none !important;
+}
+
+/* Mobile-specific: make mobile menu link text more legible */
+@media (max-width: 767px) {
+   #mobile-menu .nav-link {
+      color: #0f172a;
+      /* text-gray-900 for high contrast */
+      font-weight: 600;
+   }
+
+   #mobile-menu .nav-link:hover,
+   #mobile-menu .nav-link.active {
+      color: #083b66;
+      /* slightly darker blue on hover/active */
+   }
+}
+
+/* Hover/transition improvements for both desktop and mobile nav links */
+.nav-link {
+   transition: color .18s ease, background .22s ease, transform .12s ease, box-shadow .22s ease;
+   padding: .36rem .6rem;
+   border-radius: .5rem;
+}
+
+#nav-wrap .nav-link:hover,
+#mobile-menu .nav-link:hover {
+   color: #ffffff;
+   /* ensure contrast when background applied */
+   background: linear-gradient(90deg, #06b6d4 0%, #1d4ed8 100%);
+   transform: translateY(-2px);
+   box-shadow: 0 10px 20px rgba(13, 71, 161, 0.12);
+}
+
+#mobile-menu .nav-link.active {
+   color: #ffffff;
+   background: linear-gradient(90deg, #06b6d4 0%, #1d4ed8 100%);
+}

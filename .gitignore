@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+dist/
+.env
+.vscode/
+.github/
+api/config.php
+.well-known/
+cgi-bin/
+bimatech.site/
+toko85.bimatech.site
+toko85.bimatech.site\ 
+toko85.bimatech.site/
+build/

@@ -1,0 +1,19 @@
+{
+  "name": "bimatech",
+  "version": "1.0.0",
+  "description": "Landing page sederhana untuk Bimatech, perusahaan jasa perbaikan komputer, laptop, serta pembuatan website dan aplikasi web.",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/styles.css -o ./style.css",
+    "build:css:prod": "tailwindcss -i ./src/styles.css -o ./style.css --minify",
+    "build": "npm run build:css:prod && node ./scripts/copy-to-build.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "tailwindcss": "^3.4.1"
+  }
+}
